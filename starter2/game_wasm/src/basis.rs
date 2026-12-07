@@ -1,13 +1,13 @@
 use crate::linalg::Vec2;
 
 /// Matriks 2×2 dengan vektor a dan b sebagai kolom.
-pub fn determinant(_a: Vec2, _b: Vec2) -> f32 {
-    todo!("Hitung determinan matriks dengan a dan b sebagai kolom")
+pub fn determinant( a: Vec2, b: Vec2) -> f32 {
+    a.x * b.y - a.y * b.x
 }
 
 /// Dua kolom membentang R² jika determinannya tidak mendekati nol.
-pub fn spans_plane(_a: Vec2, _b: Vec2) -> bool {
-    todo!("Periksa apakah nilai mutlak determinan lebih besar dari 1e-6")
+pub fn spans_plane( a: Vec2, b: Vec2) -> bool {
+    determinant(a, b).abs() > 1e-6
 }
 
 /// Koordinat target dalam basis terurut (a, b).
