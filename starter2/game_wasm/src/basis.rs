@@ -7,7 +7,7 @@ pub fn determinant(_a: Vec2, _b: Vec2) -> f32 {
 
 /// Dua kolom membentang R² jika determinannya tidak mendekati nol.
 pub fn spans_plane(_a: Vec2, _b: Vec2) -> bool {
-    todo!("Periksa apakah nilai mutlak determinan lebih besar dari 1e-6")
+    determinant(a, b).abs() > 1e-6
 }
 
 /// Koordinat target dalam basis terurut (a, b).
