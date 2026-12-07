@@ -11,8 +11,17 @@ pub fn spans_plane(_a: Vec2, _b: Vec2) -> bool {
 }
 
 /// Koordinat target dalam basis terurut (a, b).
-pub fn coordinates_in_basis(_a: Vec2, _b: Vec2, _target: Vec2) -> Option<Vec2> {
-    todo!("Kembalikan None jika kolom dependen, atau selesaikan Bc = target")
+pub fn coordinates_in_basis(a: Vec2, b: Vec2, target: Vec2) -> Option<Vec2> {
+    // det B, dengan a dan b sebagai kolom: det = a.x*b.y - a.y*b.x
+    let det = a.x * b.y - a.y * b.x;
+    if det.abs() <= 1e-6 {
+        return None; // kolom dependen: Bc = t tidak punya solusi tunggal
+    }
+    // Aturan Cramer untuk Bc = t:
+    //   c1 = det[t b] / det B,   c2 = det[a t] / det B
+    let c1 = (target.x * b.y - target.y * b.x) / det;
+    let c2 = (a.x * target.y - a.y * target.x) / det;
+    Some(Vec2::new(c1, c2))
 }
 
 #[cfg(test)]
